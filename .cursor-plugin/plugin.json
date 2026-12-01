@@ -2,8 +2,9 @@
   "name": "gmi-cloud",
   "displayName": "GMI Cloud",
   "version": "0.1.0",
-  "description": "GMI Cloud inference tools, OpenAI-compatible integration guidance, and media generation workflows.",
+  "description": "Unofficial GMI Cloud integration for model discovery, text chat, and image and video generation.",
   "author": { "name": "GMI Cloud Plugin Contributors" },
+  "repository": "https://github.com/Alhwyn/gmi-cloud-cursor-plugin",
   "license": "MIT",
   "keywords": ["gmi-cloud", "inference", "gpu", "llm", "image", "video", "mcp"]
 }

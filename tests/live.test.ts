@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { test, expect } from 'bun:test';
 import { runLive, runMedia, mediaJobs, outputUrls, type Tool } from '../scripts/live-flow.ts';
 
@@ -64,7 +65,7 @@ test('live flow makes one chat and attempts both media jobs even if the image fa
 
 test('live entrypoint skips cleanly without a key', async () => {
   const child = Bun.spawn([process.execPath, 'scripts/live.ts'], {
-    cwd: new URL('../', import.meta.url).pathname, env: { ...process.env, GMI_CLOUD_API_KEY: '' }, stdout: 'pipe',
+    cwd: fileURLToPath(new URL('../', import.meta.url)), env: { ...process.env, GMI_CLOUD_API_KEY: '' }, stdout: 'pipe',
   });
   expect(await new Response(child.stdout).text()).toContain('SKIP: GMI_CLOUD_API_KEY is unset; no live requests made.');
   expect(await child.exited).toBe(0);
