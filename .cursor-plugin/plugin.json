@@ -1,6 +1,6 @@
 {
   "name": "gmi-cloud",
-  "displayName": "GMI Cloud",
+  "displayName": "GMI Cloud Inference (Unofficial)",
   "version": "0.1.0",
   "description": "Unofficial GMI Cloud integration for model discovery, text chat, and image and video generation.",
   "author": { "name": "GMI Cloud Plugin Contributors" },

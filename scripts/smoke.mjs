@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 
-const child = spawn('node', [fileURLToPath(new URL('../bundle/server.mjs', import.meta.url))], {
+const [command, ...args] = process.argv.slice(2);
+const child = spawn(command ?? 'node', command ? args : [fileURLToPath(new URL('../bundle/server.mjs', import.meta.url))], {
   stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, GMI_CLOUD_API_KEY: '' },
 });
 const pending = new Map();
@@ -38,5 +39,5 @@ try {
   const names = tools.map(({ name }) => name).sort();
   assert.deepEqual(names, ['gmi_chat_completion', 'gmi_check_media', 'gmi_get_media_model', 'gmi_list_media_models', 'gmi_list_models', 'gmi_submit_media']);
   console.log('tools/list:', JSON.stringify(names));
-  console.log('PASS: bundled stdio initialization and tools/list (6 tools; no node_modules, API key, or network needed)');
+  console.log('PASS: bundled stdio initialization and tools/list (6 tools; no GMI Cloud API key needed)');
 } finally { clearTimeout(timeout); lines.close(); child.stdin.end(); child.kill(); }
