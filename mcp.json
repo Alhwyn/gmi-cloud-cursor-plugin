@@ -1,8 +1,14 @@
 {
   "mcpServers": {
     "gmi-cloud": {
-      "command": "node",
-      "args": ["${CURSOR_PLUGIN_ROOT}/bundle/server.mjs"],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--ignore-scripts",
+        "--package=https://codeload.github.com/Alhwyn/gmi-cloud-cursor-plugin/tar.gz/refs/heads/main",
+        "--",
+        "gmi-cloud-mcp"
+      ],
       "env": { "GMI_CLOUD_API_KEY": "${env:GMI_CLOUD_API_KEY}" }
     }
   }

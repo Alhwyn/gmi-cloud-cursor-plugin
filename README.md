@@ -1,10 +1,10 @@
 # GMI Cloud for Cursor
 
-An unofficial plugin for [GMI Cloud](https://www.gmicloud.ai). Use it to discover models, request text completions, and submit or check image and video jobs from Cursor.
+An unofficial plugin for [GMI Cloud](https://www.gmicloud.ai). Use it to discover models, request text completions, and submit or check image and video jobs from Cursor or Grok Bot.
 
 ## Install locally
 
-Install Git and Node.js 20 or later. The plugin includes its MCP server and dependencies. On macOS or Linux, clone the repository directly into Cursor’s local plugins directory:
+Install Git and Node.js 20 or later with `npx` on PATH. The MCP server is bundled, and the plugin uses `npx` to fetch it from this repository's default branch on GitHub. The first launch needs network access. On macOS or Linux, clone the repository directly into Cursor’s local plugins directory:
 
 ```sh
 mkdir -p "$HOME/.cursor/plugins/local"
@@ -19,9 +19,15 @@ New-Item -ItemType Directory -Force $plugins | Out-Null
 git clone https://github.com/Alhwyn/gmi-cloud-cursor-plugin.git (Join-Path $plugins "gmi-cloud")
 ```
 
-Restart Cursor and open a trusted workspace. Check that **GMI Cloud** appears in the installed plugins and that the **gmi-cloud** MCP server lists six tools. Discovery works without a GMI Cloud account.
+Restart Cursor and open a trusted workspace. Check that **GMI Cloud Inference (Unofficial)** appears in the installed plugins and that the **gmi-cloud** MCP server lists six tools. Tool discovery works without a GMI Cloud account; calling any of the tools requires a key.
 
 To call the API, set `GMI_CLOUD_API_KEY` in your shell environment or secret manager, fully quit Cursor, and launch `cursor .` from that environment. Keep the key out of the repository and chat. To update the plugin, run `git pull --ff-only` in the cloned directory and restart Cursor. To uninstall, remove that clone and restart Cursor.
+
+## Use with Grok Bot
+
+The repository is packaged as a Grok Bot **app** (one MCP server and two skills), not a bot template. Its launch command fetches the standalone server with `npx`; it does not need a Cursor installation or a plugin directory on the Bot's machine. Supply `GMI_CLOUD_API_KEY` as a private environment variable in the MCP setup, not in the directory submission or a public message. Keep approval enabled for paid inference and media submissions.
+
+To list the app, sign in on the [Grok Bot Directory submission page](https://grok-bot.directory/submit?kind=app), paste this repository's GitHub URL, confirm the preview shows the MCP server and both skills, and submit it for review. Once the listing is approved, users can install it from that listing.
 
 ## Usage
 
